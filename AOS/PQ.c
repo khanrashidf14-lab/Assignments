@@ -1,5 +1,4 @@
-//1. write a c program that demonstrate the use of the buffer blocks,use fixed-size
-//buffer to store ,display and clear the buffer cleared buffer block.
+//1. write a c program that demonstrate the use of the buffer blocks,use fixed-size buffer to store ,display and clear the buffer cleared buffer block.
 
 
 #include <stdio.h>
@@ -23,9 +22,8 @@ int main() {
 }
 
 
-//2. write a c program where a parent controls a child process using signals:SIGSTOP(suspend),SIGCONT(resume),
-and SIGTERM(terminate).The parent takes user input('s','r','q') to send the respective signals,handles invalid 
-inputs,and ensures proper child termination.
+//2. write a c program where a parent controls a child process using signals:SIGSTOP(suspend),SIGCONT(resume), and SIGTERM(terminate).The parent takes user input('s','r','q')
+// to send the respective signals,handles invalid inputs,and ensures proper child termination.
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -61,7 +59,8 @@ int main() {
 
 
 
-3.
+// 3. Write a C program to demonstrate suspending and resuming a process using signals (SIGTSTP and SIGCONT). The program should handle these signals and manage the execution
+// state of process effectively.
 
 #include <stdio.h>
 #include <unistd.h>
@@ -93,7 +92,7 @@ int main() {
 
 
 
-4.
+// 4. Write an interactive C program to demonstrate the use of dynamic memory allocation functions.The program should handle memory allocation, reallocation, and de-allocation.
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -135,7 +134,8 @@ int main() {
 }
 
 
-5.
+// 5. Write a C program that lists all files in the current directory, allows the user to create a file with specified content, reads and displays the file&#39;s content,
+// and ensures proper handling of file operations. 
 
 #include <stdio.h>
 #include <dirent.h>
@@ -176,7 +176,8 @@ int main() {
 }
 
 
-6.
+// 6. Write a C program to demonstrate the use of atexit() by registering three exit functions,ensuring they execute in reverse order of registration. 
+// The first exit function should free dynamically allocated memory with a null check condition, while the others display appropriate messages. 
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -205,7 +206,7 @@ int main() {
     return 0;                           // handlers run in reverse order
 }
 
-7.
+// 7. Write a C program that lists all files in the current directory, allows the user to create a file with specified content, reads and displays the file’s content. 
 
 #include <stdio.h>
 #include <dirent.h>
@@ -241,7 +242,8 @@ int main() {
 }
 
 
-8.
+// 8. Write a C program to read the current directory and display names, size, and type of the file. Display total number of files in the current directory.
+// Also create a file with a hole in the current directory.
 
 #include <stdio.h>
 #include <dirent.h>
