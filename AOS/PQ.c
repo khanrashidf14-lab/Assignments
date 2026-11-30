@@ -1,24 +1,14 @@
 //1. write a c program that demonstrate the use of the buffer blocks,use fixed-size buffer to store ,display and clear the buffer cleared buffer block.
 
-
 #include <stdio.h>
 #include <string.h>
-
-#define BUF_SIZE 50
-
-int main() {
-    char buffer[BUF_SIZE];
-
-    printf("Enter text: ");
-    fgets(buffer, BUF_SIZE, stdin);
-    buffer[strcspn(buffer, "\n")] = '\0';
-
-    printf("Buffer content: %s\n", buffer);
-
-    memset(buffer, 0, BUF_SIZE);          // clear buffer
-    printf("Cleared buffer: \"%s\"\n", buffer);
-
-    return 0;
+int main(){
+    char buf[50];
+    printf("Enter text:");
+    fgets(buf,50,stdin);
+    printf("Buffer: %s",buf);
+    memset(buf,0,50);
+    printf("Cleared: \"%s\"\n",buf);
 }
 
 
