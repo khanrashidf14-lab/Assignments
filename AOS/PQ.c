@@ -53,31 +53,23 @@ int main() {
 // state of process effectively.
 
 #include <stdio.h>
-#include <unistd.h>
 #include <signal.h>
-
-static volatile sig_atomic_t resumed = 0;
-
-void handler(int sig) {
-    if (sig == SIGTSTP) {
-        static const char message[] = "\nSuspending (send SIGCONT to resume)\n";
-        write(STDOUT_FILENO, message, sizeof(message) - 1);
-        kill(getpid(), SIGSTOP);
-    } else if (sig == SIGCONT) {
-        resumed = 1;
-    }
+#include <unistd.h>
+void h(int s){
+    if(s == SIGTSTP){
+        write(1,"\nSuspending\n",12);
+        raise(SIGSTOP);
+    }else
+        write (1,"Resumed\n",8);
 }
-
-int main() {
-    signal(SIGTSTP, handler);
-    signal(SIGCONT, handler);
-
-    printf("Running... Press Ctrl+Z to suspend\n");
-    while (1) {
-        printf("Working...\n");
+int main(){
+    signal(SIGTSTP,h);
+    signal(SIGCONT,h);
+    puts("Press CTRL+Z to suspend, 'fg' to resume");
+    for (;;){
+        puts("Working...");
         sleep(2);
     }
-    return 0;
 }
 
 
