@@ -188,43 +188,8 @@ int main() {
     return 0;                           // handlers run in reverse order
 }
 
-// 7. Write a C program that lists all files in the current directory, allows the user to create a file with specified content, reads and displays the file’s content. 
 
-#include <stdio.h>
-#include <dirent.h>
-
-int main() {
-    DIR *d = opendir(".");
-    struct dirent *e;
-    char fname[50], buf[100];
-    FILE *fp;
-
-    printf("Directory contents:\n");
-    while ((e = readdir(d)))
-        printf("%s\n", e->d_name);
-    closedir(d);
-
-    printf("Enter new filename: ");
-    scanf("%s", fname);
-    getchar();
-
-    printf("Enter content: ");
-    fgets(buf, sizeof(buf), stdin);
-
-    fp = fopen(fname, "w");
-    fputs(buf, fp);
-    fclose(fp);
-
-    fp = fopen(fname, "r");
-    printf("\nContent of %s:\n", fname);
-    while (fgets(buf, sizeof(buf), fp))
-        printf("%s", buf);
-    fclose(fp);
-    return 0;
-}
-
-
-// 8. Write a C program to read the current directory and display names, size, and type of the file. Display total number of files in the current directory.
+// 7. Write a C program to read the current directory and display names, size, and type of the file. Display total number of files in the current directory.
 // Also create a file with a hole in the current directory.
 
 #include <stdio.h>
