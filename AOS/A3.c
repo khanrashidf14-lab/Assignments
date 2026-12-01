@@ -1,4 +1,4 @@
-1.
+// 1.Write a program to create ‘n’ children. When the children will terminate,display total cumulative time children spent in user and kernel mode.
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -60,7 +60,7 @@ int main()
 
 
 
-2.
+// 2.Write a program to demonstrate the use of atexit() function.
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -95,7 +95,7 @@ int main()
 
 
 
-3.
+// 3.Write a program to handle the two-way communication between parent and child using pipe.
 
 #include <stdio.h>
 #include <stdlib.h>
