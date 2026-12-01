@@ -121,7 +121,6 @@ int main() {
 
 #include <stdio.h>
 #include <dirent.h>
-#include <stdlib.h>
 
 int main() {
     DIR *d = opendir(".");
