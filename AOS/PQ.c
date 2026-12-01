@@ -188,36 +188,30 @@ void f3(){
 
 #include <stdio.h>
 #include <dirent.h>
-#include <sys/stat.h>
 #include <fcntl.h>
+#include <sys/stat.h>
 #include <unistd.h>
-
 int main() {
     DIR *d = opendir(".");
-    struct dirent *e;
-    struct stat st;
-    int count = 0;
-
-    printf("%-20s %-10s %s\n", "Name", "Size", "Type");
-    while ((e = readdir(d)) != NULL) {
-        if (stat(e->d_name, &st) == 0) {
-            printf("%-20s %-10ld ", e->d_name, st.st_size);
-            if (S_ISREG(st.st_mode)) printf("Regular\n");
-            else if (S_ISDIR(st.st_mode)) printf("Directory\n");
-            else printf("Other\n");
-            count++;
+    struct dirent *e; 
+    struct stat s; 
+    int c = 0;
+    while ((e = readdir(d)))
+        if (!stat(e->d_name, &s)) {
+            printf("%-20s %8ld %s\n", e->d_name, (long)s.st_size,S_ISREG(s.st_mode) ? "Regular" : S_ISDIR(s.st_mode) ? "Directory" : "Other");
+            c++;
         }
-    }
     closedir(d);
-    printf("Total files/entries: %d\n", count);
-
-    // Create file with a hole
+    printf("Total: %d\n", c);
     int fd = open("holefile", O_CREAT | O_WRONLY, 0644);
     write(fd, "START", 5);
-    lseek(fd, 10000, SEEK_CUR);         // create hole
+    lseek(fd, 10000, SEEK_CUR); 
     write(fd, "END", 3);
     close(fd);
-    printf("File 'holefile' with hole created.\n");
+
+    stat ("holefile",&s);
+    printf("Hole created in 'holefile':size=%ld bytes,disk used=%ld bytes\n",(long)s.st_size,(long)s.st_blocks * 512);
+}
 
     return 0;
 }
