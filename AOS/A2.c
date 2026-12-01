@@ -1,4 +1,4 @@
-1.
+// 1.Write a program to create a file with a hole in it.
 
 #include <fcntl.h>                               //for O_CREAT
 #include <unistd.h>                              //for write(),close(),write()
