@@ -163,30 +163,25 @@ int main() {
 #include <stdio.h>
 #include <stdlib.h>
 
-char *ptr = NULL;
-
-void exit1() {
-    if (ptr != NULL) {
-        free(ptr);
-        printf("Exit1: Memory freed\n");
-    } else {
-        printf("Exit1: Nothing to free\n");
+char *p;
+void f1(){
+    if(p){
+        free(p);
+        puts("f1: memory freed");
     }
+    else puts("f1: nothing to free");
 }
-
-void exit2() { printf("Exit2: Second handler\n"); }
-void exit3() { printf("Exit3: First registered (runs last)\n"); }
-
-int main() {
-    ptr = (char *)malloc(100);
-    atexit(exit1);
-    atexit(exit2);
-    atexit(exit3);
-
-    printf("Main executing...\n");
-    return 0;                           // handlers run in reverse order
+void f2(){
+    puts("f2: second registered");
 }
-
+void f3(){
+    puts("f3: third registered,runs first");
+}int main(){
+    p = malloc(100);
+    atexit(f1);
+    atexit(f2);
+    atexit(f3);
+}
 
 // 7. Write a C program to read the current directory and display names, size, and type of the file. Display total number of files in the current directory.
 // Also create a file with a hole in the current directory.
