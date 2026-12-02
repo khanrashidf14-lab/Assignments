@@ -207,3 +207,37 @@ int main() {
 
     return 0;
 }
+
+
+
+
+// 2.Write a program that intentionally creates a memory leak and then modify it to fix the leak.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+// Leaky version: allocated memory is never freed
+void leaky() {
+    for (int i = 0; i < 3; i++) {
+        char *buf = malloc(100);
+        strcpy(buf, "I will leak");
+        printf("Leaky : %s\n", buf);
+        // missing free(buf) -> memory leak
+    }
+}
+
+// Fixed version: every malloc has a matching free
+void fixed() {
+    for (int i = 0; i < 3; i++) {
+        char *buf = malloc(100);
+        strcpy(buf, "I am freed");
+        printf("Fixed : %s\n", buf);
+        free(buf);                  // leak fixed
+    }
+}
+
+int main() {
+    leaky();
+    fixed();
+    return 0;
+}
