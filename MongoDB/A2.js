@@ -1,4 +1,15 @@
-1.
+// 1. An ‘Employee’ is a collection of documents with the following fields:
+// a. Employee ID
+// b. First Name
+// c. Last Name
+// d. Email
+// e. Phone No.
+// f. Address (House No, Street, City, State, Country, Pin-code)
+// g. Salary
+// h. Designation
+// i. Experience
+// j. Date of Joining
+// k. Birthdate
 db.Employee.insertMany([
 {
 Emp_Id:101,
@@ -82,7 +93,14 @@ Birthdate:ISODate("1996-03-30")
 
 
 
-2.
+// 2. A ‘Transaction’ is a collection of documents with the following fields:
+// a. Transaction Id,
+// b. Transaction Date
+// c. Name (First Name of employee who processed the transaction)
+// d. Transaction Details (Item Id, Item Name, Quantity, Price)
+// e. Payment (Type of Payment (Debit/Credit/Cash), Total amount paid,
+// Payment Successful)
+// f. Remark (Remark field can be empty.)
 db.Transaction.insertMany([
 {
 Transaction_Id:201,
@@ -177,39 +195,39 @@ Remark:"Varified"
 
 
 
-3.
+// 3. Display all the documents of both the collections in a formatted manner.
 db.Employee.find().pretty()
 db.Transaction.find().pretty()
 
 
 
-4.
+// 4. Update salary of all employees by giving an increment of Rs. 4000.
 db.Employee.updateMany({},{$inc:{Salary:400}})
 
 
 
-5.
+// 5. Update the remark for transaction id 201.
 db.Transcation.updateOne(
 {Transaction_Id:201},
 {$set:{Remark:"Payment verified and order delivered successfully"}})
 
 
 
-6.
+// 6. Update designation of an employee named “____” from supervisor to manager.
 db.Employee.updateOne(
 {First_Name:"Rahul",Designation:"Supervisor"},
 {$set:{Designation:"Manager"}})
 
 
 
-7.
+// 7.Update designation of an employee having Employee Id as _____.
 db.Employee.updateOne(
 {Emp_Id:104},
 {$set:{Designation:"Senior Analyst"}})
 
 
 
-8.
+// 8. Change the address of an employee having Employee Id as _____.
 db.Emplyee.updateOne(
 {Emp_Id:105},
 {
@@ -226,7 +244,7 @@ Pincode:"411045"
 
 
 
-9.
+// 9. Delete transaction made by “_____” employee on the given date.
 db.Transaction.deleteOne(
 {
 Name:"Rahul",
@@ -235,7 +253,7 @@ Transaction_Date:ISODate("2026-01-12")
 
 
 
-10.
+// 10. Delete all the employees whose first name starts with ‘K’.
 db.Employee.deleteMany(
 {First_Name:/^K/i}
 )
