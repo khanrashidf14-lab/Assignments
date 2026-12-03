@@ -1,3 +1,16 @@
+// 2. A ‘Film’ is a collection of documents with the following fields:
+// a. Film Id
+// b. Title of the film
+// c. Year of release
+// d. Genre / Category (like adventure, action, sci-fi, romantic etc.)
+// A film can belong to more than one genre.
+// e. Actors (First name and Last name)
+// A film can have more than one actor.
+// f. Director (First name and Last name)
+// A film can have more than one director.
+// g. Release details (It consists of places of release, dates of release and rating
+// of the film.)
+
 db.Film.insertMany([
 {
 filmId:1,
@@ -178,6 +191,13 @@ releaseDetails:[
 
 
 
+// 3. An ‘Actor’ is a collection of documents with the following fields:
+// a. Actor Id
+// b. First name
+// c. Last Name
+// d. Address (Street, City, State, Country, Pin-code)
+// e. Contact Details (Email Id and Phone No)
+// f. Age of an actor.
 
 db.Actor.insertMany([
 {
@@ -363,14 +383,14 @@ age:55
 
 
 
-3.
+// 3. Display all the documents inserted in both the collections.
 db.Film.find().pretty()
 db.Actor.find().pretty()
 
 
 
 
-4.
+// 4. Add a value to the rating of the film whose title starts with ‘T’.
 db.Film.updateMany(
 {title:/^T/},
 {$inc:{"releaseDetails.$[].rating":0.5}}
@@ -379,7 +399,7 @@ db.Film.updateMany(
 
 
 
-5.
+// 5. Add an actor named &quot;_____________&quot; in the ‘Actor’ collection.
 db.Actor.insertOne({
 ActorId:11,
 firstName:"Aamir",
@@ -419,7 +439,7 @@ releaseDetails:[
 
 
 
-6.
+// 6.Delete the film &quot;______________&quot;.
 db.Film.deleteOne({
 title:"Pulp Fiction"
 })
@@ -428,7 +448,7 @@ title:"Pulp Fiction"
 
 
 
-7. 
+// 7. Delete an actor named &quot;_________&quot;.
 db.Actor.deleteOne({
 firstName:"Uma",lastName:"Thurman"
 })
@@ -436,7 +456,7 @@ firstName:"Uma",lastName:"Thurman"
 
 
 
-8.
+// 8. Delete all actors from an ‘Actor’ collection who have age greater than “_____”
 db.Actor.deleteMany({
 age:{$gt:70
 }})
@@ -445,7 +465,7 @@ age:{$gt:70
 
 
 
-9.
+// 9. Update the actor’s address where Actor Id is “ ______”.
 db.Actor.updateOne(
 {actorId:2},
 {
@@ -460,7 +480,7 @@ $set:{
 
 
 
-10.
+// 10. Update the genre of the film directed by “___________”.
 db.Film.updateMany(
 {"directors.firstName":"Christopher","directors.lastName":"Nolan"},
 {$addToSet:{genre:"Thriller"}}
