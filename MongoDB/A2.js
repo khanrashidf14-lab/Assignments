@@ -65,17 +65,7 @@ Designation:"Analyst",
 Experience:7,
 Date_of_Joining:ISODate("2018-09-20"),
 Birthdate:ISODate("1992-08-15")
-},{
-Transaction_Id:201,
-Transaction_Date:ISODate("2026-01-10"),
-Name:"Karan",
-Transaction_Details:{Item_Id:"IT01",Item_Name:"Laptop",Quantity:1,Price:50000},
-Payment:{Type:"Credit",Total_Amount:50000,Payment_Successful:true},
-Remark:""
 },
-
-
-
 {
 Emp_Id:105,
 First_Name:"Amit",
