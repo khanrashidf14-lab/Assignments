@@ -34,21 +34,6 @@ CREATE (joshi)-[:READ]->(b3)
 CREATE (alan)-[:READ]->(b1)
 CREATE (ian)-[:READ]->(b1);
 
-MATCH (a:Person:Author {name: 'John le Carré'})
-SET a.city = 'Mumbai';
-MATCH (a:Person:Author {name: 'Graham Greene'})
-SET a.city = 'Pune';
-
-
-MATCH (alan:Person:Reader {name: 'Alan'}),
-      (joshi:Person:Reader {name: 'Mr. Joshi'}),
-      (b1:Book {title: 'Tinker Tailor Soldier Spy'}),
-      (b2:Book {title: 'Our Man in Havana'}),
-      (b3:Book {title: 'The Spy Who Came in from the Cold'})
-MERGE (alan)-[:RECOMMENDED]->(b1)
-MERGE (alan)-[:RECOMMENDED]->(b2)
-MERGE (joshi)-[:RECOMMENDED]->(b3);
-
 
 // (a) List all readers who have recommended any of the three books.
 MATCH (r:Person:Reader)-[:RECOMMENDED]->(b:Book)
