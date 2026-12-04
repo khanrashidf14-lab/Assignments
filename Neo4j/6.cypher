@@ -209,51 +209,6 @@ MATCH (alice:Employee {name: 'Alice Chen'}),
       (eng:Department {name: 'Engineering'})
 MERGE (alice)-[:MANAGES]->(eng);
 
-// emp
-CREATE (eng:Department {name: 'Engineering'})
-CREATE (mkt:Department {name: 'Marketing'})
-CREATE (hr:Department {name: 'Human Resources'})
-
-CREATE (alice:Employee {name: 'Alice Chen', empId: 'E1001'})
-CREATE (bob:Employee {name: 'Bob Smith', empId: 'E1002'})
-CREATE (carol:Employee {name: 'Carol Diaz', empId: 'E1003'})
-CREATE (dave:Employee {name: 'Dave Kumar', empId: 'E1004'})
-
-CREATE (python:Skillset {name: 'Python'})
-CREATE (pm:Skillset {name: 'Project Management'})
-CREATE (seo:Skillset {name: 'SEO'})
-
-CREATE (proj1:Project {name: 'Neo4j Migration', status: 'Active', budget: 500000})
-CREATE (proj2:Project {name: 'Q3 Campaign', status: 'Planning', budget: 200000})
-
-CREATE (alice)-[:WORKS_IN]->(eng)
-CREATE (bob)-[:WORKS_IN]->(eng)
-CREATE (dave)-[:WORKS_IN]->(eng)
-CREATE (carol)-[:WORKS_IN]->(mkt)
-
-CREATE (alice)-[:HAS_ACQUIRED]->(python)
-CREATE (alice)-[:HAS_ACQUIRED]->(pm)
-CREATE (bob)-[:HAS_ACQUIRED]->(python)
-CREATE (carol)-[:HAS_ACQUIRED]->(seo)
-
-CREATE (alice)-[:ASSIGNED_TO]->(proj1)
-CREATE (bob)-[:ASSIGNED_TO]->(proj1)
-CREATE (carol)-[:ASSIGNED_TO]->(proj2)
-
-CREATE (proj1)-[:CONTROLLED_BY]->(eng)
-CREATE (proj2)-[:CONTROLLED_BY]->(mkt)
-
-CREATE (alice)-[:PROJECT_MANAGER]->(proj1);
-
-
-MATCH (bob:Employee {name: 'Bob Smith'}),
-      (pm:Skillset {name: 'Project Management'})
-MERGE (bob)-[:HAS_ACQUIRED]->(pm);
-
-
-MATCH (alice:Employee {name: 'Alice Chen'}),
-      (eng:Department {name: 'Engineering'})
-MERGE (alice)-[:MANAGES]->(eng);
 
 
 //4.movie
