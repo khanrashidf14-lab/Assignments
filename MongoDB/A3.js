@@ -138,15 +138,15 @@ db.transactions.find(
 
 // 9. Designations of employees who made transactions > 500
 db.transactions.aggregate([
-  { $match: { amount: { $gt: 500 } } },    //filters transactions
+  { $match: { amount: { $gt: 500 } } },
   { $lookup: {
       from: "employees",
-      localField: "emp_Id",
+      localField: "emp_id",
       foreignField: "_id",
       as: "emp"
   }},
-  { $unwind: "$emp" },      //turn into individual docs
-  { $group: { _id: "$emp.designation" } }
+  { $unwind: "$emp" },
+  { $project: { _id: 0, transaction_id: 1, amount: 1, designation: "$emp.designation" } }
 ])
 
 // 10. Total quantity of a particular item using Map-Reduce
