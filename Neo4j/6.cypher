@@ -1,121 +1,94 @@
 // 1.lib
-// Persons
-CREATE (joshi:Person:Reader {name: 'Mr. Joshi', memberId: 'R010'})
-CREATE (alan:Person:Reader {name: 'Alan', memberId: 'R001'})
-CREATE (ian:Person:Reader {name: 'Ian', memberId: 'R002'})
-CREATE (lecarre:Person:Author {name: 'John le Carré', born: date('1931-10-19'), city: 'London'})
-CREATE (greene:Person:Author {name: 'Graham Greene', born: date('1904-10-02'), died: date('1991-04-03'), city: 'London'})
-CREATE (kane:Person:Author {name: 'Shivaji Sawant', born: date('1940-08-31'), city: 'Pune'})
-CREATE (pu:Person:Author {name: 'P. L. Deshpande', born: date('1919-11-08'), city: 'Mumbai'})
+CREATE
+(asha:Reader {name:'Asha'}), (bhavesh:Reader {name:'Bhavesh'}), (chitra:Reader {name:'Chitra'}),
+(dev:Reader {name:'Dev'}), (esha:Reader {name:'Esha'}), (farhan:Reader {name:'Farhan'}),
+
+(godan:Book {title:'Godan'}), (malgudi:Book {title:'Malgudi Days'}), (guide:Book {title:'The Guide'}),
+(gitanjali:Book {title:'Gitanjali'}), (train:Book {title:'Train to Pakistan'}),
+(wings:Book {title:'Wings of Fire'}), (socialite:Book {title:'Socialite Evenings'}),
+(vyakti:Book {title:'Vyakti ani Valli'}),
+
+(premchand:Author {name:'Premchand', city:'Varanasi'}), (rkn:Author {name:'R.K. Narayan', city:'Chennai'}),
+(tagore:Author {name:'Rabindranath Tagore', city:'Kolkata'}), (ks:Author {name:'Khushwant Singh', city:'Delhi'}),
+(kalam:Author {name:'APJ Abdul Kalam', city:'Rameswaram'}), (sde:Author {name:'Shobhaa De', city:'Mumbai'}),
+(pld:Author {name:'P.L. Deshpande', city:'Pune'}),
+
+(penguin:Publisher {name:'Penguin'}), (rupa:Publisher {name:'Rupa'}), (up:Publisher {name:'Universities Press'}),
+(pop:Publisher {name:'Popular Prakashan'}), (west:Publisher {name:'Westland'}),
+
+(premchand)-[:WROTE]->(godan), (rkn)-[:WROTE]->(malgudi), (rkn)-[:WROTE]->(guide),
+(tagore)-[:WROTE]->(gitanjali), (ks)-[:WROTE]->(train), (kalam)-[:WROTE]->(wings),
+(sde)-[:WROTE]->(socialite), (pld)-[:WROTE]->(vyakti),
+
+(penguin)-[:PUBLISHED]->(malgudi), (penguin)-[:PUBLISHED]->(guide), (penguin)-[:PUBLISHED]->(train),
+(rupa)-[:PUBLISHED]->(godan), (rupa)-[:PUBLISHED]->(gitanjali), (up)-[:PUBLISHED]->(wings),
+(pop)-[:PUBLISHED]->(vyakti), (west)-[:PUBLISHED]->(socialite),
+
+(asha)-[:READ]->(godan), (asha)-[:READ]->(guide), (asha)-[:READ]->(wings),
+(bhavesh)-[:READ]->(guide), (bhavesh)-[:READ]->(malgudi), (bhavesh)-[:READ]->(wings),
+(chitra)-[:READ]->(guide), (chitra)-[:READ]->(gitanjali), (chitra)-[:READ]->(wings), (chitra)-[:READ]->(train),
+(dev)-[:READ]->(wings), (dev)-[:READ]->(malgudi),
+(esha)-[:READ]->(wings), (esha)-[:READ]->(guide), (esha)-[:READ]->(socialite),
+(esha)-[:READ]->(vyakti), (esha)-[:READ]->(godan),
+
+(asha)-[:RECOMMENDED]->(godan), (asha)-[:RECOMMENDED]->(guide),
+(bhavesh)-[:RECOMMENDED]->(guide),
+(chitra)-[:RECOMMENDED]->(gitanjali), (chitra)-[:RECOMMENDED]->(wings),
+(dev)-[:RECOMMENDED]->(malgudi),
+(esha)-[:RECOMMENDED]->(wings), (esha)-[:RECOMMENDED]->(socialite);
+
+MATCH (r:Reader)-[:RECOMMENDED]->(b:Book)
+WHERE b.title IN ['The Guide', 'Gitanjali', 'Malgudi Days']
+RETURN DISTINCT r.name AS reader;
 
 
-CREATE (neha:Person:Reader {name: 'Neha', memberId: 'R003'})
-CREATE (b4:Book {title: 'Mrityunjay', published: 1967, status: 'available', type: 'Novel'})
-CREATE (b5:Book {title: 'Batatyachi Chal', published: 1958, status: 'issued', type: 'Humour'})
-CREATE (kane)-[:WROTE]->(b4)
-CREATE (pu)-[:WROTE]->(b5)
-CREATE (b4)-[:PUBLISHED_BY]->(p2)
-CREATE (b5)-[:PUBLISHED_BY]->(p2)
-// Books
-CREATE (b1:Book {title: 'Tinker Tailor Soldier Spy', published: 1974, status: 'issued', type: 'Novel'})
-CREATE (b2:Book {title: 'Our Man in Havana', published: 1958, status: 'available', type: 'Novel'})
-CREATE (b3:Book {title: 'The Spy Who Came in from the Cold', published: 1963, status: 'issued', type: 'Novel'})
-
-// Publishers
-CREATE (p1:Publisher {name: 'Hodder & Stoughton', city: 'London'})
-CREATE (p2:Publisher {name: 'Mehta Publishing House', city: 'Pune'})
-CREATE (p3:Publisher {name: 'Popular Prakashan', city: 'Pune'})
-
-// Relationships
-CREATE (lecarre)-[:WROTE]->(b1)
-CREATE (greene)-[:WROTE]->(b2)
-CREATE (lecarre)-[:WROTE]->(b3)
-
-CREATE (b1)-[:PUBLISHED_BY]->(p1)
-CREATE (b2)-[:PUBLISHED_BY]->(p1)
-CREATE (b3)-[:PUBLISHED_BY]->(p2)
-
-CREATE (joshi)-[:ISSUED_BY {date: date('2024-03-10')}]->(b1)
-CREATE (joshi)-[:ISSUED_BY {date: date('2024-05-22')}]->(b3)
-CREATE (alan)-[:ISSUED_BY {date: date('2023-11-05')}]->(b2)
-
-CREATE (joshi)-[:RECOMMENDED]->(b1)
-CREATE (joshi)-[:RECOMMENDED]->(b4)
-CREATE (alan)-[:RECOMMENDED]->(b1)
-CREATE (alan)-[:RECOMMENDED]->(b2)
-CREATE (neha)-[:RECOMMENDED]->(b3)
-// Ian recommends nothing -> query b
-CREATE (joshi)-[:READ]->(b4)
-CREATE (joshi)-[:READ]->(b5)
-CREATE (ian)-[:READ]->(b4)
-CREATE (neha)-[:READ]->(b1)
-CREATE (neha)-[:READ]->(b3)
-CREATE (neha)-[:READ]->(b4)
-CREATE (alan)-[:READ]->(b2)
-CREATE (joshi)-[:READ]->(b1)
-CREATE (joshi)-[:READ]->(b3)
-CREATE (alan)-[:READ]->(b1)
-CREATE (ian)-[:READ]->(b1);
-
-
-// (a) List all readers who have recommended any of the three books.
-MATCH (r:Person:Reader)-[:RECOMMENDED]->(b:Book)
-WHERE b.title IN [
-  'Tinker Tailor Soldier Spy',
-  'Our Man in Havana',
-  'The Spy Who Came in from the Cold'
-]
-RETURN DISTINCT r.name AS Reader;
-
-// (b) List readers who have not recommended any book.
-MATCH (r:Person:Reader)
+MATCH (r:Reader)
 WHERE NOT (r)-[:RECOMMENDED]->(:Book)
-RETURN r.name AS Reader;
+RETURN DISTINCT r.name AS reader;
 
-// (c) List authors whose books have been read or issued by the maximum number of readers.
-MATCH (a:Person:Author)-[:WROTE]->(b:Book)<-[:READ|ISSUED_BY]-(r:Person)
-WITH a, b, count(DISTINCT r) AS readerCount
-WITH collect({author: a.name, book: b.title, readers: readerCount}) AS data,
-     max(readerCount) AS maxCount
-UNWIND data AS d
-WITH d, maxCount
-WHERE d.readers = maxCount
-RETURN DISTINCT d.author AS Author,
-       d.book AS Book,
-       d.readers AS NumberOfReaders;
 
-// (d) List books recommended by Alan and read by at least one reader.
-MATCH (:Person:Reader {name: 'Alan'})-[:RECOMMENDED]->(b:Book)<-[:READ]-(r:Person)
-RETURN DISTINCT b.title AS Book;
 
-// (e) List books recommended by Alan and read by the maximum number of readers.
-MATCH (:Person:Reader {name: 'Alan'})-[:RECOMMENDED]->(b:Book)<-[:READ]-(r:Person)
-WITH b, count(DISTINCT r) AS readerCount
-WITH collect({book: b.title, readers: readerCount}) AS data,
-     max(readerCount) AS maxCount
-UNWIND data AS d
-WITH d, maxCount
-WHERE d.readers = maxCount
-RETURN d.book AS Book, d.readers AS NumberOfReaders;
+MATCH (r:Reader)-[:READ]->(b:Book)
+WITH b, count(DISTINCT r) AS cnt
+WITH max(cnt) AS mx, collect({book: b, cnt: cnt}) AS rows
+UNWIND rows AS row
+WITH row.book AS b, row.cnt AS cnt, mx
+WHERE cnt = mx
+MATCH (a:Author)-[:WROTE]->(b)
+RETURN a.name AS author, b.title AS book, cnt AS readers;
 
-// (f) List publishers who have not published books written by authors from Pune or Mumbai.
+
+
+MATCH (rec:Reader {name: 'Asha'})-[:RECOMMENDED]->(b:Book)
+WHERE EXISTS { (:Reader)-[:READ]->(b) }
+RETURN b.title AS book;
+
+
+
+MATCH (rec:Reader {name: 'Chitra'})-[:RECOMMENDED]->(b:Book)
+OPTIONAL MATCH (r:Reader)-[:READ]->(b)
+WITH b, count(DISTINCT r) AS cnt
+WITH max(cnt) AS mx, collect({book: b, cnt: cnt}) AS rows
+UNWIND rows AS row
+WITH row.book AS b, row.cnt AS cnt, mx
+WHERE cnt = mx
+RETURN b.title AS book, cnt AS readers;
+
+
+
 MATCH (p:Publisher)
 WHERE NOT EXISTS {
-  MATCH (a:Person:Author)-[:WROTE]->(b:Book)-[:PUBLISHED_BY]->(p)
+  MATCH (p)-[:PUBLISHED]->(:Book)<-[:WROTE]-(a:Author)
   WHERE a.city IN ['Pune', 'Mumbai']
 }
-RETURN p.name AS Publisher;
+RETURN  p.name AS publisher;
 
-// (g) List voracious readers: readers who have read/issued more books than the average.
-MATCH (r:Person:Reader)-[:READ|ISSUED_BY]->(b:Book)
+
+MATCH (r:Reader)-[:READ]->(b:Book)
 WITH r, count(DISTINCT b) AS booksRead
-WITH collect({reader: r.name, count: booksRead}) AS data,
-     avg(booksRead) AS avgBooks
-UNWIND data AS d
-WITH d, avgBooks
-WHERE d.count > avgBooks
-RETURN d.reader AS VoraciousReader, d.count AS BooksRead
-ORDER BY BooksRead DESC;
+WHERE booksRead >= 4
+RETURN  r.name AS reader, booksRead
+ORDER BY booksRead DESC;
 
 
 //2.Song
