@@ -162,53 +162,63 @@ RETURN DISTINCT s.title AS Song;
 
 
 //3.employee
+// 1. Create Employees
+CREATE (e1:Employee {name: "Rahul"})
+CREATE (e2:Employee {name: "Priya"})
+CREATE (e3:Employee {name: "Amit"})
+CREATE (e4:Employee {name: "Sneha"})
 
-// emp
-CREATE (eng:Department {name: 'Engineering'})
-CREATE (mkt:Department {name: 'Marketing'})
-CREATE (hr:Department {name: 'Human Resources'})
+// 2. Create Skills
+CREATE (s1:Skill {name: "Java"})
+CREATE (s2:Skill {name: "Python"})
+CREATE (s3:Skill {name: "SQL"})
 
-CREATE (alice:Employee {name: 'Alice Chen', empId: 'E1001'})
-CREATE (bob:Employee {name: 'Bob Smith', empId: 'E1002'})
-CREATE (carol:Employee {name: 'Carol Diaz', empId: 'E1003'})
-CREATE (dave:Employee {name: 'Dave Kumar', empId: 'E1004'})
+// 3. Create Departments
+CREATE (d1:Department {name: "IT"})
+CREATE (d2:Department {name: "HR"})
 
-CREATE (python:Skillset {name: 'Python'})
-CREATE (pm:Skillset {name: 'Project Management'})
-CREATE (seo:Skillset {name: 'SEO'})
+// 4. Create Projects
+CREATE (p1:Project {name: "ERP System"})
+CREATE (p2:Project {name: "Mobile App"})
+CREATE (p3:Project {name: "Payroll"})
 
-CREATE (proj1:Project {name: 'Neo4j Migration', status: 'Active', budget: 500000})
-CREATE (proj2:Project {name: 'Q3 Campaign', status: 'Planning', budget: 200000})
+// 5. Connect Employees to Skills
+CREATE (e1)-[:HAS_SKILL]->(s1), (e1)-[:HAS_SKILL]->(s2)
+CREATE (e2)-[:HAS_SKILL]->(s1), (e2)-[:HAS_SKILL]->(s2)
+CREATE (e3)-[:HAS_SKILL]->(s3)
+CREATE (e4)-[:HAS_SKILL]->(s1)
 
-CREATE (alice)-[:WORKS_IN]->(eng)
-CREATE (bob)-[:WORKS_IN]->(eng)
-CREATE (dave)-[:WORKS_IN]->(eng)
-CREATE (carol)-[:WORKS_IN]->(mkt)
+// 6. Connect Employees to Departments (Works In & Manages)
+CREATE (e1)-[:WORKS_IN]->(d1)
+CREATE (e2)-[:WORKS_IN]->(d1)
+CREATE (e3)-[:WORKS_IN]->(d2)
+CREATE (e4)-[:WORKS_IN]->(d1)
 
-CREATE (alice)-[:HAS_ACQUIRED]->(python)
-CREATE (alice)-[:HAS_ACQUIRED]->(pm)
-CREATE (bob)-[:HAS_ACQUIRED]->(python)
-CREATE (carol)-[:HAS_ACQUIRED]->(seo)
+CREATE (e1)-[:MANAGES]->(d1)
+CREATE (e3)-[:MANAGES]->(d2)
 
-CREATE (alice)-[:ASSIGNED_TO]->(proj1)
-CREATE (bob)-[:ASSIGNED_TO]->(proj1)
-CREATE (carol)-[:ASSIGNED_TO]->(proj2)
+// 7. Connect Departments to Projects
+CREATE (d1)-[:CONTROLS]->(p1)
+CREATE (d1)-[:CONTROLS]->(p2)
+CREATE (d2)-[:CONTROLS]->(p3)
 
-CREATE (proj1)-[:CONTROLLED_BY]->(eng)
-CREATE (proj2)-[:CONTROLLED_BY]->(mkt)
-
-CREATE (alice)-[:PROJECT_MANAGER]->(proj1);
-
-
-MATCH (bob:Employee {name: 'Bob Smith'}),
-      (pm:Skillset {name: 'Project Management'})
-MERGE (bob)-[:HAS_ACQUIRED]->(pm);
+// 8. Connect Employees to Projects
+CREATE (e2)-[:WORKS_ON]->(p1)
+CREATE (e3)-[:WORKS_ON]->(p2)
+CREATE (e3)-[:WORKS_ON]->(p3)
 
 
-MATCH (alice:Employee {name: 'Alice Chen'}),
-      (eng:Department {name: 'Engineering'})
-MERGE (alice)-[:MANAGES]->(eng);
+MATCH (e1:Employee {name: "Rahul"})-[:HAS_SKILL]->(s:Skill)<-[:HAS_SKILL]-(e2:Employee)
+WHERE e1 <> e2
+RETURN DISTINCT e2.name AS EmployeeName;
 
+
+MATCH (d:Department {name: "IT"})-[:CONTROLS]->(p:Project)<-[:WORKS_ON]-(e:Employee)-[:WORKS_IN]->(d)
+RETURN DISTINCT p.name AS ProjectName;
+
+
+MATCH (e:Employee {name: "Rahul"})-[:MANAGES]->(d:Department)-[:CONTROLS]->(p:Project)
+RETURN distinct p.name AS ProjectName;
 
 
 //4.movie
