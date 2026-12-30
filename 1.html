@@ -401,30 +401,126 @@ function validateEmployee() {
 <html>
 <head>
     <title>Login Form</title>
-    <style>.error { color: red; font-size: 13px; }</style>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #dbeafe, #93c5fd);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background-color: white;
+            width: 350px;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        h2 {
+            text-align: center;
+            color: #1e40af;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 11px;
+            margin-bottom: 5px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            box-sizing: border-box;
+            font-size: 14px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 5px rgba(37, 99, 235, 0.3);
+        }
+
+        .error {
+            color: red;
+            font-size: 12px;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: #1e40af;
+        }
+
+        .success {
+            color: green;
+            font-weight: bold;
+            text-align: center;
+            display: block;
+            margin-top: 15px;
+        }
+    </style>
 </head>
+
 <body>
-    <h2>Login</h2>
-    <form onsubmit="return validateLogin()">
-        Username: <input type="text" id="username"><br>
-        <span id="userError" class="error"></span><br><br>
 
-        Email: <input type="text" id="email"><br>
-        <span id="emailError" class="error"></span><br><br>
+    <div class="container">
 
-        Password: <input type="password" id="password"><br>
-        <span id="passError" class="error"></span><br><br>
+        <h2>Login</h2>
 
-        <button type="submit">Login</button>
-    </form>
-    <p id="result"></p>
+        <form onsubmit="return validateLogin()">
+
+            <label>Username:</label>
+            <input type="text" id="username" placeholder="Enter username">
+            <span id="userError" class="error"></span>
+
+            <label>Email:</label>
+            <input type="text" id="email" placeholder="Enter email">
+            <span id="emailError" class="error"></span>
+
+            <label>Password:</label>
+            <input type="password" id="password" placeholder="Enter password">
+            <span id="passError" class="error"></span>
+
+            <button type="submit">Login</button>
+
+        </form>
+
+        <p id="result"></p>
+
+    </div>
 
     <script>
+
         function validateLogin() {
+
             const username = document.getElementById("username").value.trim();
             const email = document.getElementById("email").value.trim();
             const password = document.getElementById("password").value;
 
+            // Clear previous errors
             document.getElementById("userError").innerText = "";
             document.getElementById("emailError").innerText = "";
             document.getElementById("passError").innerText = "";
@@ -432,30 +528,38 @@ function validateEmployee() {
 
             let valid = true;
 
-            // Username: letters, numbers, underscore, 3-15 chars
+            // Username validation
             if (!/^[A-Za-z0-9_]{3,15}$/.test(username)) {
-                document.getElementById("userError").innerText = "Username must be 3-15 characters (letters, numbers, _)";
+                document.getElementById("userError").innerText =
+                    "Username must be 3-15 characters (letters, numbers, _)";
                 valid = false;
             }
 
-            // Email regex
+            // Email validation
             if (!/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(email)) {
-                document.getElementById("emailError").innerText = "Invalid email format";
+                document.getElementById("emailError").innerText =
+                    "Invalid email format";
                 valid = false;
             }
 
-            // Password: at least 6 characters
+            // Password validation
             if (password.length < 6) {
-                document.getElementById("passError").innerText = "Password must be at least 6 characters";
+                document.getElementById("passError").innerText =
+                    "Password must be at least 6 characters";
                 valid = false;
             }
 
+            // Final result
             if (valid) {
-                document.getElementById("result").innerHTML = "<b style='color:green'>Login Successful!</b>";
+                document.getElementById("result").innerHTML =
+                    "<span class='success'>Login Successful!</span>";
             }
+
             return false;
         }
+
     </script>
+
 </body>
 </html>
 
