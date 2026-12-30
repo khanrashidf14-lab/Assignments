@@ -1,0 +1,230 @@
+1.
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration</title>
+    <style>
+        .error { color: red; font-size: 12px; }
+        .success { color: green; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h2>Student Registration</h2>
+    <form id="studentForm" onsubmit="return validateForm()">
+        First Name: <input type="text" id="fname"><br>
+        <span id="fnameError" class="error"></span><br><br>
+
+        Last Name: <input type="text" id="lname"><br>
+        <span id="lnameError" class="error"></span><br><br>
+
+        Age: <input type="number" id="age"><br>
+        <span id="ageError" class="error"></span><br><br>
+
+        <button type="submit">Submit</button>
+    </form>
+    <p id="message"></p>
+
+    <script>
+        function validateForm() {
+            let valid = true;
+            const fname = document.getElementById("fname").value.trim();
+            const lname = document.getElementById("lname").value.trim();
+            const age = parseInt(document.getElementById("age").value);
+
+            // Clear previous errors
+            document.getElementById("fnameError").innerText = "";
+            document.getElementById("lnameError").innerText = "";
+            document.getElementById("ageError").innerText = "";
+            document.getElementById("message").innerText = "";
+
+            // First name validation (only alphabets)
+            if (!/^[A-Za-z]+$/.test(fname)) {
+                document.getElementById("fnameError").innerText = "First name should contain only alphabets";
+                valid = false;
+            }
+
+            // Last name validation
+            if (!/^[A-Za-z]+$/.test(lname)) {
+                document.getElementById("lnameError").innerText = "Last name should contain only alphabets";
+                valid = false;
+            }
+
+            // Age validation
+            if (isNaN(age) || age < 18 || age > 50) {
+                document.getElementById("ageError").innerText = "Age must be between 18 and 50";
+                valid = false;
+            }
+
+            if (valid) {
+                document.getElementById("message").innerHTML = '<span class="success">Registration Successful!</span>';
+            }
+            return false; // prevent actual form submission for demo
+        }
+    </script>
+</body>
+</html>
+
+
+
+2.
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Registration</title>
+    <style>.error { color: red; }</style>
+</head>
+<body>
+    <h2>Employee Registration</h2>
+    <form onsubmit="return validateEmployee()">
+        Employee Number: <input type="text" id="empNo"><br><br>
+        Employee Name: <input type="text" id="empName"><br><br>
+        Salary: <input type="number" id="salary"><br><br>
+        Date of Birth: <input type="date" id="dob"><br>
+        <span id="dobError" class="error"></span><br><br>
+        Joining Date: <input type="date" id="joining"><br>
+        <span id="joinError" class="error"></span><br><br>
+        <button type="submit">Submit</button>
+    </form>
+    <p id="msg"></p>
+
+    <script>
+        function validateEmployee() {
+            const dob = new Date(document.getElementById("dob").value);
+            const joining = new Date(document.getElementById("joining").value);
+            document.getElementById("dobError").innerText = "";
+            document.getElementById("joinError").innerText = "";
+            document.getElementById("msg").innerText = "";
+
+            if (!document.getElementById("dob").value || !document.getElementById("joining").value) {
+                document.getElementById("msg").innerText = "Please enter both dates";
+                return false;
+            }
+
+            // Calculate difference in years
+            let years = joining.getFullYear() - dob.getFullYear();
+            const m = joining.getMonth() - dob.getMonth();
+            if (m < 0 || (m === 0 && joining.getDate() < dob.getDate())) {
+                years--;
+            }
+
+            if (years < 20) {
+                document.getElementById("joinError").innerText = "DOB must be at least 20 years before Joining Date";
+                return false;
+            }
+
+            document.getElementById("msg").innerHTML = "<b style='color:green'>Validation Successful!</b>";
+            return false;
+        }
+    </script>
+</body>
+</html>
+
+
+
+3.
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login Form</title>
+    <style>.error { color: red; font-size: 13px; }</style>
+</head>
+<body>
+    <h2>Login</h2>
+    <form onsubmit="return validateLogin()">
+        Username: <input type="text" id="username"><br>
+        <span id="userError" class="error"></span><br><br>
+
+        Email: <input type="text" id="email"><br>
+        <span id="emailError" class="error"></span><br><br>
+
+        Password: <input type="password" id="password"><br>
+        <span id="passError" class="error"></span><br><br>
+
+        <button type="submit">Login</button>
+    </form>
+    <p id="result"></p>
+
+    <script>
+        function validateLogin() {
+            const username = document.getElementById("username").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value;
+
+            document.getElementById("userError").innerText = "";
+            document.getElementById("emailError").innerText = "";
+            document.getElementById("passError").innerText = "";
+            document.getElementById("result").innerText = "";
+
+            let valid = true;
+
+            // Username: letters, numbers, underscore, 3-15 chars
+            if (!/^[A-Za-z0-9_]{3,15}$/.test(username)) {
+                document.getElementById("userError").innerText = "Username must be 3-15 characters (letters, numbers, _)";
+                valid = false;
+            }
+
+            // Email regex
+            if (!/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(email)) {
+                document.getElementById("emailError").innerText = "Invalid email format";
+                valid = false;
+            }
+
+            // Password: at least 6 characters
+            if (password.length < 6) {
+                document.getElementById("passError").innerText = "Password must be at least 6 characters";
+                valid = false;
+            }
+
+            if (valid) {
+                document.getElementById("result").innerHTML = "<b style='color:green'>Login Successful!</b>";
+            }
+            return false;
+        }
+    </script>
+</body>
+</html>
+
+
+
+
+//extra question 
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admission Form</title>
+</head>
+<body>
+    <h2>Admission Details</h2>
+    <form>
+        PRN No: <input type="text" id="prn" maxlength="12" oninput="validatePRN()"><br>
+        <span id="prnError" style="color:red"></span><br><br>
+
+        Name: <input type="text" id="name" onkeyup="this.value = this.value.toUpperCase()"><br><br>
+        Class: <input type="text" id="class"><br><br>
+        Previous Qualification: <input type="text" id="qualification"><br><br>
+        <button type="button" onclick="submitForm()">Submit</button>
+    </form>
+
+    <script>
+        function validatePRN() {
+            const prn = document.getElementById("prn").value;
+            if (!/^\d{0,12}$/.test(prn)) {
+                document.getElementById("prnError").innerText = "Only numbers allowed (max 12 digits)";
+                document.getElementById("prn").value = prn.replace(/\D/g, '').slice(0, 12);
+            } else {
+                document.getElementById("prnError").innerText = "";
+            }
+        }
+
+        function submitForm() {
+            const prn = document.getElementById("prn").value;
+            if (prn.length === 0 || prn.length > 12 || !/^\d+$/.test(prn)) {
+                alert("Invalid PRN Number");
+                return;
+            }
+            alert("Form submitted successfully!");
+        }
+    </script>
+</body>
+</html>
