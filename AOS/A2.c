@@ -1,4 +1,4 @@
-1.
+// 1.Write a program to create a file with a hole in it.
 
 #include <fcntl.h>                               //for O_CREAT
 #include <unistd.h>                              //for write(),close(),write()
@@ -17,7 +17,7 @@ int main() {
 
 
 
-2.
+// 2.Write a program to open a file and go to sleep for 15 seconds before terminating.
 
 #include <fcntl.h>                              //for O_CREAT,O_RDWR
 #include <unistd.h>                             //for sleep(),close()
@@ -35,7 +35,7 @@ int main() {
 
 
 
-3.
+// 3.Write a program to read the current directory and display the name of the files,size of the file, type of file and no of files in the current directory.
 
 #include <dirent.h>
 #include <sys/stat.h>

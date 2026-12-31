@@ -1,0 +1,217 @@
+//1. write a c program that demonstrate the use of the buffer blocks,use fixed-size buffer to store ,display and clear the buffer cleared buffer block.
+
+#include <stdio.h>
+#include <string.h>
+int main(){
+    char buf[50];
+    printf("Enter text:");
+    fgets(buf,50,stdin);
+    printf("Buffer: %s",buf);
+    memset(buf,0,50);
+    printf("Cleared: \"%s\"\n",buf);
+}
+
+
+//2. write a c program where a parent controls a child process using signals:SIGSTOP(suspend),SIGCONT(resume), and SIGTERM(terminate).The parent takes user input('s','r','q')
+// to send the respective signals,handles invalid inputs,and ensures proper child termination.
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
+#include <signal.h>
+#include <sys/wait.h>
+
+int main() {
+    pid_t pid = fork();
+    if (pid < 0) { perror("fork"); exit(1); }
+
+    if (pid == 0) {                    // child
+        while (1) {
+            printf("Child running (pid %d)\n", getpid());
+            sleep(1);
+        }
+    } else {                           // parent
+        char ch;
+        while (1) {
+            printf("Enter s(stop)/r(resume)/q(quit): ");
+            scanf(" %c", &ch);
+            if (ch == 's') kill(pid, SIGSTOP);
+            else if (ch == 'r') kill(pid, SIGCONT);
+            else if (ch == 'q') {
+                kill(pid, SIGTERM);
+                wait(NULL);
+                break;
+            } else printf("Invalid input\n");
+        }
+    }
+    return 0;
+}
+
+
+
+// 3. Write a C program to demonstrate suspending and resuming a process using signals (SIGTSTP and SIGCONT). The program should handle these signals and manage the execution
+// state of process effectively.
+
+#include <stdio.h>
+#include <signal.h>
+#include <unistd.h>
+void h(int s){
+    if(s == SIGTSTP){
+        write(1,"\nSuspending\n",12);
+        raise(SIGSTOP);
+    }else
+        write (1,"Resumed\n",8);
+}
+int main(){
+    signal(SIGTSTP,h);
+    signal(SIGCONT,h);
+    puts("Press CTRL+Z to suspend, 'fg' to resume");
+    for (;;){
+        puts("Working...");
+        sleep(2);
+    }
+}
+
+
+
+// 4. Write an interactive C program to demonstrate the use of dynamic memory allocation functions.The program should handle memory allocation, reallocation, and de-allocation.
+
+#include <stdio.h>
+#include <stdlib.h>
+
+int main() {
+    int *arr, n, i, new_n;
+
+    printf("Enter size: ");
+    scanf("%d", &n);
+
+    arr = (int *)malloc(n * sizeof(int));
+    if (!arr) { printf("malloc failed\n"); return 1; }
+
+    printf("Enter %d elements: ", n);
+    for (i = 0; i < n; i++) scanf("%d", &arr[i]);
+
+    printf("Array: ");
+    for (i = 0; i < n; i++) printf("%d ", arr[i]);
+    printf("\n");
+
+    printf("Enter new size: ");
+    scanf("%d", &new_n);
+
+    arr = (int *)realloc(arr, new_n * sizeof(int));
+    if (!arr) { printf("realloc failed\n"); return 1; }
+
+    if (new_n > n) {
+        printf("Enter %d more elements: ", new_n - n);
+        for (i = n; i < new_n; i++) scanf("%d", &arr[i]);
+    }
+
+    printf("New array: ");
+    for (i = 0; i < new_n; i++) printf("%d ", arr[i]);
+    printf("\n");
+
+    free(arr);
+    printf("Memory freed\n");
+    return 0;
+}
+
+
+// 5. Write a C program that lists all files in the current directory, allows the user to create a file with specified content, reads and displays the file&#39;s content,
+// and ensures proper handling of file operations. 
+
+#include <stdio.h>
+#include <dirent.h>
+
+int main() {
+    DIR *d = opendir(".");
+    struct dirent *e;
+    char name[100], content[200];
+    FILE *fp;
+
+    printf("Files in current directory:\n");
+    while ((e = readdir(d)) != NULL)
+        printf("%s\n", e->d_name);
+    closedir(d);
+
+    printf("\nEnter filename to create: ");
+    scanf("%s", name);
+    getchar();                          // clear newline
+
+    printf("Enter content: ");
+    fgets(content, sizeof(content), stdin);
+
+    fp = fopen(name, "w");
+    if (!fp) { perror("fopen"); return 1; }
+    fputs(content, fp);
+    fclose(fp);
+    printf("File created.\n");
+
+    fp = fopen(name, "r");
+    if (!fp) { perror("fopen"); return 1; }
+    printf("\nFile content:\n");
+    while (fgets(content, sizeof(content), fp))
+        printf("%s", content);
+    fclose(fp);
+
+    return 0;
+}
+
+
+// 6. Write a C program to demonstrate the use of atexit() by registering three exit functions,ensuring they execute in reverse order of registration. 
+// The first exit function should free dynamically allocated memory with a null check condition, while the others display appropriate messages. 
+
+#include <stdio.h>
+#include <stdlib.h>
+
+char *p;
+void f1(){
+    if(p){
+        free(p);
+        puts("f1: memory freed");
+    }
+    else puts("f1: nothing to free");
+}
+void f2(){
+    puts("f2: second registered");
+}
+void f3(){
+    puts("f3: third registered,runs first");
+}int main(){
+    p = malloc(100);
+    atexit(f1);
+    atexit(f2);
+    atexit(f3);
+}
+
+// 7. Write a C program to read the current directory and display names, size, and type of the file. Display total number of files in the current directory.
+// Also create a file with a hole in the current directory.
+
+#include <stdio.h>
+#include <dirent.h>
+#include <fcntl.h>
+#include <sys/stat.h>
+#include <unistd.h>
+int main() {
+    DIR *d = opendir(".");
+    struct dirent *e; 
+    struct stat s; 
+    int c = 0;
+    while ((e = readdir(d)))
+        if (!stat(e->d_name, &s)) {
+            printf("%-20s %8ld %s\n", e->d_name, (long)s.st_size,S_ISREG(s.st_mode) ? "Regular" : S_ISDIR(s.st_mode) ? "Directory" : "Other");
+            c++;
+        }
+    closedir(d);
+    printf("Total: %d\n", c);
+    int fd = open("holefile", O_CREAT | O_WRONLY, 0644);
+    write(fd, "START", 5);
+    lseek(fd, 10000, SEEK_CUR); 
+    write(fd, "END", 3);
+    close(fd);
+
+    stat ("holefile",&s);
+    printf("Hole created in 'holefile':size=%ld bytes,disk used=%ld bytes\n",(long)s.st_size,(long)s.st_blocks * 512);
+}
+
+    return 0;
+}

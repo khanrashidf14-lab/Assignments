@@ -1,0 +1,609 @@
+<!--1.  -->
+
+<!DOCTYPE html>
+<html><head><title>Student Registration</title>
+<style>
+    /* Page Design */
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #dbeafe, #93c5fd);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+    }
+
+    /* Registration Box */
+    .container {
+        background-color: white;
+        width: 350px;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    h2 {
+        text-align: center;
+        color: #1e40af;
+        margin-bottom: 25px;
+    }
+
+    /* Input Labels */
+    label {
+        display: block;
+        margin-bottom: 8px;
+        color: #333;
+        font-weight: bold;
+    }
+
+    /* Input Fields */
+    input {
+        width: 100%;
+        padding: 11px;
+        margin-bottom: 5px;
+        border: 1px solid #ccc;
+        border-radius: 7px;
+        box-sizing: border-box;
+        font-size: 14px;
+        outline: none;
+    }
+
+    input:focus {
+        border-color: #2563eb;
+        box-shadow: 0 0 5px rgba(37, 99, 235, 0.3);
+    }
+
+    /* Error Messages */
+    .error {
+        color: red;
+        font-size: 12px;
+        display: block;
+        margin-bottom: 12px;
+    }
+
+    /* Submit Button */
+    button {
+        width: 100%;
+        padding: 12px;
+        background-color: #2563eb;
+        color: white;
+        border: none;
+        border-radius: 7px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        margin-top: 10px;
+    }
+
+    button:hover {
+        background-color: #1e40af;
+    }
+
+    /* Success Message */
+    .success {
+        color: rgb(17, 212, 17);
+        font-weight: bold;
+        text-align: center;
+        display: block;
+        margin-top: 15px;
+    }
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Student Registration</h2>
+
+    <form id="studentForm" onsubmit="return validateForm()">
+
+        <label>First Name:</label>
+        <input type="text" id="fname" placeholder="Enter first name">
+        <span id="fnameError" class="error"></span>
+
+        <label>Last Name:</label>
+        <input type="text" id="lname" placeholder="Enter last name">
+        <span id="lnameError" class="error"></span>
+
+        <label>Age:</label>
+        <input type="number" id="age" placeholder="Enter your age">
+        <span id="ageError" class="error"></span>
+
+        <button type="submit">Register</button>
+
+    </form>
+
+    <p id="message"></p>
+
+</div>
+
+<script>
+    function validateForm() {
+
+        let valid = true;
+
+        const fname = document.getElementById("fname").value.trim();
+        const lname = document.getElementById("lname").value.trim();
+        const age = parseInt(document.getElementById("age").value);
+
+        // Clear previous errors
+        document.getElementById("fnameError").innerText = "";
+        document.getElementById("lnameError").innerText = "";
+        document.getElementById("ageError").innerText = "";
+        document.getElementById("message").innerText = "";
+
+        // First name validation
+        if (!/^[A-Za-z]+$/.test(fname)) {
+            document.getElementById("fnameError").innerText =
+                "First name should contain only alphabets";
+            valid = false;
+        }
+
+        // Last name validation
+        if (!/^[A-Za-z]+$/.test(lname)) {
+            document.getElementById("lnameError").innerText =
+                "Last name should contain only alphabets";
+            valid = false;
+        }
+
+        // Age validation
+        if (isNaN(age) || age < 18 || age > 50) {
+            document.getElementById("ageError").innerText =
+                "Age must be between 18 and 50";
+            valid = false;
+        }
+
+        // Success message
+        if (valid) {
+            document.getElementById("message").innerHTML =
+                '<span class="success">Registration Successful!</span>';
+        }
+
+        return false;
+    }
+</script>
+
+</body> </html>
+
+
+
+
+2.
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Registration</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #dbeafe, #93c5fd);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background-color: white;
+            width: 380px;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        h2 {
+            text-align: center;
+            color: #1e40af;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 11px;
+            margin-bottom: 5px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            box-sizing: border-box;
+            font-size: 14px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 5px rgba(37, 99, 235, 0.3);
+        }
+
+        .error {
+            color: red;
+            font-size: 12px;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: #1e40af;
+        }
+
+        .success {
+            color: green;
+            font-weight: bold;
+            text-align: center;
+            display: block;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Employee Registration</h2>
+
+    <form onsubmit="return validateEmployee()">
+
+        <label>Employee Number:</label>
+        <input type="text" id="empNo" placeholder="Example: 101">
+        <span id="empNoError" class="error"></span>
+
+        <label>Employee Name:</label>
+        <input type="text" id="empName" placeholder="Enter employee name">
+        <span id="empNameError" class="error"></span>
+
+        <label>Salary:</label>
+        <input type="number" id="salary" placeholder="Enter salary" step="0.01">
+        <span id="salaryError" class="error"></span>
+
+        <label>Date of Birth:</label>
+        <input type="date" id="dob">
+        <span id="dobError" class="error"></span>
+
+        <label>Joining Date:</label>
+        <input type="date" id="joining">
+        <span id="joinError" class="error"></span>
+
+        <button type="submit">Submit</button>
+
+    </form>
+
+    <p id="msg"></p>
+
+</div>
+
+<script>
+
+function validateEmployee() {
+
+    let valid = true;
+
+    const empNo = document.getElementById("empNo").value.trim();
+    const empName = document.getElementById("empName").value.trim();
+    const salary = document.getElementById("salary").value;
+    const dobValue = document.getElementById("dob").value;
+    const joiningValue = document.getElementById("joining").value;
+
+    // Clear previous errors
+    document.getElementById("empNoError").innerText = "";
+    document.getElementById("empNameError").innerText = "";
+    document.getElementById("salaryError").innerText = "";
+    document.getElementById("dobError").innerText = "";
+    document.getElementById("joinError").innerText = "";
+    document.getElementById("msg").innerText = "";
+
+    // Employee Number validation
+    if (!/^[0-9]+$/.test(empNo)) {
+        document.getElementById("empNoError").innerText =
+            "Employee number must contain only digits";
+        valid = false;
+    }
+
+    // Employee Name validation
+    if (!/^[A-Za-z ]+$/.test(empName)) {
+        document.getElementById("empNameError").innerText =
+            "Employee name should contain only alphabets";
+        valid = false;
+    }
+
+    // Salary validation
+    if (salary === "" || Number(salary) <= 0 || !isFinite(Number(salary))) {
+        document.getElementById("salaryError").innerText =
+            "Salary must be a positive number";
+        valid = false;
+    }
+
+    // Date validation
+    if (!dobValue) {
+        document.getElementById("dobError").innerText =
+            "Please enter date of birth";
+        valid = false;
+    }
+
+    if (!joiningValue) {
+        document.getElementById("joinError").innerText =
+            "Please enter joining date";
+        valid = false;
+    }
+
+    // Check age only when both dates are entered
+    if (dobValue && joiningValue) {
+
+        const dob = new Date(dobValue);
+        const joining = new Date(joiningValue);
+
+        if (joining <= dob) {
+            document.getElementById("joinError").innerText =
+                "Joining date must be after date of birth";
+            valid = false;
+        }
+        else {
+
+            let years = joining.getFullYear() - dob.getFullYear();
+
+            const m = joining.getMonth() - dob.getMonth();
+
+            if (m < 0 || (m === 0 && joining.getDate() < dob.getDate())) {
+                years--;
+            }
+
+            if (years < 20) {
+                document.getElementById("joinError").innerText =
+                    "Employee must be at least 20 years old on joining date";
+                valid = false;
+            }
+        }
+    }
+
+    // Final result
+    if (valid) {
+        document.getElementById("msg").innerHTML =
+            "<span class='success'>Registration Successful!</span>";
+    }
+
+    return false;
+}
+
+</script>
+
+</body>
+</html>
+
+
+
+3.
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login Form</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #dbeafe, #93c5fd);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background-color: white;
+            width: 350px;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        h2 {
+            text-align: center;
+            color: #1e40af;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 11px;
+            margin-bottom: 5px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            box-sizing: border-box;
+            font-size: 14px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 5px rgba(37, 99, 235, 0.3);
+        }
+
+        .error {
+            color: red;
+            font-size: 12px;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: #1e40af;
+        }
+
+        .success {
+            color: green;
+            font-weight: bold;
+            text-align: center;
+            display: block;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>Login</h2>
+
+        <form onsubmit="return validateLogin()">
+
+            <label>Username:</label>
+            <input type="text" id="username" placeholder="Enter username">
+            <span id="userError" class="error"></span>
+
+            <label>Email:</label>
+            <input type="text" id="email" placeholder="Enter email">
+            <span id="emailError" class="error"></span>
+
+            <label>Password:</label>
+            <input type="password" id="password" placeholder="Enter password">
+            <span id="passError" class="error"></span>
+
+            <button type="submit">Login</button>
+
+        </form>
+
+        <p id="result"></p>
+
+    </div>
+
+    <script>
+
+        function validateLogin() {
+
+            const username = document.getElementById("username").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value;
+
+            // Clear previous errors
+            document.getElementById("userError").innerText = "";
+            document.getElementById("emailError").innerText = "";
+            document.getElementById("passError").innerText = "";
+            document.getElementById("result").innerText = "";
+
+            let valid = true;
+
+            // Username validation
+            if (!/^[A-Za-z0-9_]{3,15}$/.test(username)) {
+                document.getElementById("userError").innerText =
+                    "Username must be 3-15 characters (letters, numbers, _)";
+                valid = false;
+            }
+
+            // Email validation
+            if (!/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(email)) {
+                document.getElementById("emailError").innerText =
+                    "Invalid email format";
+                valid = false;
+            }
+
+            // Password validation
+            if (password.length < 6) {
+                document.getElementById("passError").innerText =
+                    "Password must be at least 6 characters";
+                valid = false;
+            }
+
+            // Final result
+            if (valid) {
+                document.getElementById("result").innerHTML =
+                    "<span class='success'>Login Successful!</span>";
+            }
+
+            return false;
+        }
+
+    </script>
+
+</body>
+</html>
+
+
+
+
+<!-- extra question -->
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admission Form</title>
+</head>
+<body>
+    <h2>Admission Details</h2>
+    <form>
+        PRN No: <input type="text" id="prn" maxlength="12" oninput="validatePRN()"><br>
+        <span id="prnError" style="color:red"></span><br><br>
+
+        Name: <input type="text" id="name" onkeyup="this.value = this.value.toUpperCase()"><br><br>
+        Class: <input type="text" id="class"><br><br>
+        Previous Qualification: <input type="text" id="qualification"><br><br>
+        <button type="button" onclick="submitForm()">Submit</button>
+    </form>
+
+    <script>
+        function validatePRN() {
+            const prn = document.getElementById("prn").value;
+            if (!/^\d{0,12}$/.test(prn)) {
+                document.getElementById("prnError").innerText = "Only numbers allowed (max 12 digits)";
+                document.getElementById("prn").value = prn.replace(/\D/g, '').slice(0, 12);
+            } else {
+                document.getElementById("prnError").innerText = "";
+            }
+        }
+
+        function submitForm() {
+            const prn = document.getElementById("prn").value;
+            if (prn.length === 0 || prn.length > 12 || !/^\d+$/.test(prn)) {
+                alert("Invalid PRN Number");
+                return;
+            }
+            alert("Form submitted successfully!");
+        }
+    </script>
+</body>
+</html>
