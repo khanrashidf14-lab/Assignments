@@ -7,3 +7,7 @@ scala:
 
 "cd /home/fymsc38/scala/A5" -to change directory
 
+
+
+source /opt/anaconda/bin/activate
+jupyter notebook
